@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Crear Nueva Tarea</h4>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('bp_tarea.create') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Descripción de la Tarea:</label>
+                        <input type="text" name="descripcion" class="form-control" placeholder="¿Qué hay que hacer?" required>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" name="completado" class="form-check-input" id="checkComp">
+                        <label class="form-check-label" for="checkComp">Marcar como completada inmediatamente</label>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Registrar Tarea</button>
+                        <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-light">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Registrar Nuevo Miembro</h4>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('bp_miembro.create') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nombre Completo:</label>
+                        <input type="text" name="nombre" class="form-control" placeholder="Ej. Daisy Pachani" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Correo Electrónico:</label>
+                        <input type="email" name="email" class="form-control" placeholder="nombre@correo.com" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Guardar Miembro</button>
+                        <a href="{{ url_for('bp_miembro.index') }}" class="btn btn-light">Volver al listado</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
